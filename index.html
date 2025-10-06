@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinBuddy - Smart Waste Management & Recycling</title>
+    <meta name="description" content="Smart waste management made easy. Track collection schedules, find recycling centers, and get eco-friendly tips with BinBuddy.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a7c59'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4a7c59">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BinBuddy">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-recycle"></i>
+                    <span>BinBuddy</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#pickup">Pickup</a></li>
+                    <li><a href="#notifications">Notifications</a></li>
+                    <li class="user-profile" id="userProfile" style="display: none;">
+                        <a href="#" class="user-link">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName"></span>
+                        </a>
+                        <button onclick="handleLogout()" class="logout-btn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Smart Waste Management Made Easy</h1>
+                <p>Track collection schedules, find recycling centers, and get eco-friendly tips with BinBuddy</p>
+                <div class="location-input">
+                    <input type="text" id="userAddress" placeholder="Enter your address or location">
+                    <button onclick="setUserLocation()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Set Location
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection Schedule Section -->
+        <section id="schedule" class="section">
+            <div class="container">
+                <h2><i class="fas fa-calendar-alt"></i> Waste Collection Schedule</h2>
+                <div class="schedule-container">
+                    <div class="location-display">
+                        <p id="currentLocation">Please set your location to view collection schedule</p>
+                    </div>
+                    <div class="schedule-grid" id="scheduleGrid">
+                        <!-- Schedule items will be populated by JavaScript -->
+                    </div>
+                    <div class="notification-settings">
+                        <h3>Notification Preferences</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="enableNotifications">
+                            <span class="slider"></span>
+                            Enable push notifications
+                        </label>
+                        <div class="reminder-time">
+                            <label for="reminderTime">Reminder time:</label>
+                            <select id="reminderTime">
+                                <option value="1">1 hour before</option>
+                                <option value="2">2 hours before</option>
+                                <option value="12" selected>12 hours before</option>
+                                <option value="24">1 day before</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recycling Facilities Section -->
+        <section id="facilities" class="section">
+            <div class="container">
+                <h2><i class="fas fa-map-marked-alt"></i> Find Recycling Facilities</h2>
+                <div class="facilities-container">
+                    <div class="search-filters">
+                        <input type="text" id="facilitySearch" placeholder="Search by material type or facility name">
+                        <select id="materialFilter">
+                            <option value="">All Materials</option>
+                            <option value="plastic">Plastic</option>
+                            <option value="glass">Glass</option>
+                            <option value="paper">Paper</option>
+                            <option value="metal">Metal</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="batteries">Batteries</option>
+                            <option value="hazardous">Hazardous Waste</option>
+                        </select>
+                        <button onclick="searchFacilities()">Search</button>
+                    </div>
+                    <div class="facilities-results">
+                        <div id="facilitiesMap" class="map-container">
+                            <p>Interactive map will be displayed here</p>
+                        </div>
+                        <div id="facilitiesList" class="facilities-list">
+                            <!-- Facilities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waste Reduction Tips Section -->
+        <section id="tips" class="section">
+            <div class="container">
+                <h2><i class="fas fa-lightbulb"></i> Waste Reduction Tips</h2>
+                <div class="tips-container">
+                    <div class="tips-categories">
+                        <button class="tip-category active" onclick="showTips('reduce')">Reduce</button>
+                        <button class="tip-category" onclick="showTips('reuse')">Reuse</button>
+                        <button class="tip-category" onclick="showTips('recycle')">Recycle</button>
+                    </div>
+                    <div id="tipsContent" class="tips-content">
+                        <!-- Tips will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="section">
+            <div class="container">
+                <h2><i class="fas fa-bell"></i> Notification Center</h2>
+                <div class="notifications-container">
+                    <div class="notification-status">
+                        <p id="notificationStatus">Notifications are disabled</p>
+                        <button id="enableNotificationsBtn" onclick="requestNotificationPermission()">
+                            Enable Notifications
+                        </button>
+                    </div>
+                    <div id="notificationsList" class="notifications-list">
+                        <!-- Notifications will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-recycle"></i> BinBuddy</h4>
+                    <p>Making waste management smarter and more sustainable for communities worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#schedule">Collection Schedule</a></li>
+                        <li><a href="#facilities">Find Facilities</a></li>
+                        <li><a href="#tips">Waste Tips</a></li>
+                        <li><a href="#pickup">Request Pickup</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Stay Updated</h5>
+                    <p>Get notifications about collection schedules and environmental tips.</p>
+                    <button onclick="requestNotificationPermission()" class="footer-cta-btn">
+                        <i class="fas fa-bell"></i> Enable Notifications
+                    </button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BinBuddy. All rights reserved. Making waste management smarter and more sustainable.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Load auth system first -->
+    <script src="auth/auth.js"></script>
+    
+    <!-- Authentication Check -->
+    <script>
+        // Check authentication before loading the app
+        if (!authSystem.isAuthenticated()) {
+            window.location.href = './auth/login.html';
+        } else {
+            // Display user info in navbar
+            const user = authSystem.getCurrentUser();
+            const userProfile = document.getElementById('userProfile');
+            const userName = document.getElementById('userName');
+            
+            if (user && userProfile && userName) {
+                userName.textContent = user.name;
+                userProfile.style.display = 'flex';
+            }
+
+            // Show welcome message for new users
+            const hasSeenWelcome = localStorage.getItem(`binbuddy_welcome_${user.userId}`);
+            if (!hasSeenWelcome) {
+                setTimeout(() => {
+                    showWelcomeMessage(user.name);
+                    localStorage.setItem(`binbuddy_welcome_${user.userId}`, 'true');
+                }, 1000);
+            }
+        }
+
+        // Logout handler
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                authSystem.logout();
+            }
+        }
+
+        // Welcome message for new users
+        function showWelcomeMessage(name) {
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #4a7c59, #6b9b7a);
+                color: white;
+                padding: 20px 25px;
+                border-radius: 15px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+                z-index: 10000;
+                max-width: 350px;
+                animation: slideInRight 0.5s ease;
+            `;
+            welcomeDiv.innerHTML = `
+                <div style="display: flex; align-items: start; gap: 15px;">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; color: #a8d5ba;"></i>
+                    <div>
+                        <h3 style="margin: 0 0 8px 0; font-size: 1.2rem;">Welcome, ${name}! 🎉</h3>
+                        <p style="margin: 0; font-size: 0.95rem; opacity: 0.95;">
+                            You're all set! Start by setting your location to view collection schedules.
+                        </p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: none;
+                        border: none;
+                        color: white;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                        padding: 0;
+                        margin-left: auto;
+                    ">×</button>
+                </div>
+            `;
+
+            document.body.appendChild(welcomeDiv);
+
+            // Auto remove after 8 seconds
+            setTimeout(() => {
+                welcomeDiv.style.animation = 'slideOutRight 0.5s ease';
+                setTimeout(() => welcomeDiv.remove(), 500);
+            }, 8000);
+
+            // Add animation styles
+            if (!document.getElementById('welcome-animation')) {
+                const style = document.createElement('style');
+                style.id = 'welcome-animation';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from {
+                            transform: translateX(400px);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    @keyframes slideOutRight {
+                        from {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                        to {
+                            transform: translateX(400px);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+
+    <!-- Load components and main script -->
+    <script src="components/InteractiveMap.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Add scroll effects and modern interactions -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const scrollTop = window.pageYOffset;
+            
+            if (scrollTop > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

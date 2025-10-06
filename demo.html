@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinBuddy Demo - Waste Management & Recycling</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .demo-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-banner">
+        🚀 DEMO MODE - Full functionality available when backend server is running
+    </div>
+    
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-recycle"></i>
+                    <span>BinBuddy</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#schedule">Collection Schedule</a></li>
+                    <li><a href="#facilities">Recycling Centers</a></li>
+                    <li><a href="#tips">Waste Tips</a></li>
+                    <li><a href="#notifications">Notifications</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Smart Waste Management Made Easy</h1>
+                <p>Track collection schedules, find recycling centers, and get eco-friendly tips with BinBuddy</p>
+                <div class="location-input">
+                    <input type="text" id="userAddress" placeholder="Enter your address or location" value="123 Main Street, Anytown">
+                    <button onclick="setUserLocation()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Set Location
+                    </button>
+                </div>
+                <div style="margin-top: 20px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                    <p><strong>Demo Features:</strong></p>
+                    <p>✅ Responsive Design | ✅ GPS Location | ✅ Push Notifications | ✅ Interactive UI</p>
+                    <p>🔧 For full backend functionality, run: <code>npm install && npm start</code></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection Schedule Section -->
+        <section id="schedule" class="section">
+            <div class="container">
+                <h2><i class="fas fa-calendar-alt"></i> Waste Collection Schedule</h2>
+                <div class="schedule-container">
+                    <div class="location-display">
+                        <p id="currentLocation">Demo Location: 123 Main Street, Anytown</p>
+                    </div>
+                    <div class="schedule-grid" id="scheduleGrid">
+                        <div class="schedule-item">
+                            <h3><i class="fas fa-trash"></i> General Waste</h3>
+                            <div class="next-collection">Next Collection: Tuesday, January 16, 2024</div>
+                            <div class="collection-time">Time: 7:00 AM - 12:00 PM</div>
+                            <div class="collection-notes">Place bins at curb by 7:00 AM. Maximum 2 bags per household.</div>
+                        </div>
+                        <div class="schedule-item">
+                            <h3><i class="fas fa-recycle"></i> Recycling</h3>
+                            <div class="next-collection">Next Collection: Friday, January 19, 2024</div>
+                            <div class="collection-time">Time: 8:00 AM - 1:00 PM</div>
+                            <div class="collection-notes">Clean containers only. Separate glass, plastic, and paper.</div>
+                        </div>
+                        <div class="schedule-item">
+                            <h3><i class="fas fa-leaf"></i> Organic Waste</h3>
+                            <div class="next-collection">Next Collection: Wednesday, January 17, 2024</div>
+                            <div class="collection-time">Time: 7:30 AM - 11:30 AM</div>
+                            <div class="collection-notes">Food scraps and yard waste. Use provided green bin.</div>
+                        </div>
+                    </div>
+                    <div class="notification-settings">
+                        <h3>Notification Preferences</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="enableNotifications">
+                            <span class="slider"></span>
+                            Enable push notifications
+                        </label>
+                        <div class="reminder-time">
+                            <label for="reminderTime">Reminder time:</label>
+                            <select id="reminderTime">
+                                <option value="1">1 hour before</option>
+                                <option value="2">2 hours before</option>
+                                <option value="12" selected>12 hours before</option>
+                                <option value="24">1 day before</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recycling Facilities Section -->
+        <section id="facilities" class="section">
+            <div class="container">
+                <h2><i class="fas fa-map-marked-alt"></i> Find Recycling Facilities</h2>
+                <div class="facilities-container">
+                    <div class="search-filters">
+                        <input type="text" id="facilitySearch" placeholder="Search by material type or facility name">
+                        <select id="materialFilter">
+                            <option value="">All Materials</option>
+                            <option value="plastic">Plastic</option>
+                            <option value="glass">Glass</option>
+                            <option value="paper">Paper</option>
+                            <option value="metal">Metal</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="batteries">Batteries</option>
+                            <option value="hazardous">Hazardous Waste</option>
+                        </select>
+                        <button onclick="searchFacilities()">Search</button>
+                    </div>
+                    <div class="facilities-results">
+                        <div id="facilitiesMap" class="map-container">
+                            <p>📍 Interactive Map</p>
+                            <p>Google Maps integration available with API key</p>
+                        </div>
+                        <div id="facilitiesList" class="facilities-list">
+                            <div class="facility-item">
+                                <h4>Green Valley Recycling Center</h4>
+                                <div class="facility-address">123 Eco Street, Green Valley</div>
+                                <div class="facility-materials">
+                                    <span class="material-tag">Plastic</span>
+                                    <span class="material-tag">Glass</span>
+                                    <span class="material-tag">Paper</span>
+                                    <span class="material-tag">Metal</span>
+                                </div>
+                                <div class="facility-distance">Distance: 0.8 miles</div>
+                                <div style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">
+                                    📞 (555) 123-4567 | 🕒 Mon-Fri: 8AM-6PM, Sat: 9AM-4PM
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <h4>City Electronics Recycling</h4>
+                                <div class="facility-address">456 Tech Avenue, Downtown</div>
+                                <div class="facility-materials">
+                                    <span class="material-tag">Electronics</span>
+                                    <span class="material-tag">Batteries</span>
+                                </div>
+                                <div class="facility-distance">Distance: 1.2 miles</div>
+                                <div style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">
+                                    📞 (555) 987-6543 | 🕒 Tue-Sat: 10AM-7PM
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waste Reduction Tips Section -->
+        <section id="tips" class="section">
+            <div class="container">
+                <h2><i class="fas fa-lightbulb"></i> Waste Reduction Tips</h2>
+                <div class="tips-container">
+                    <div class="tips-categories">
+                        <button class="tip-category active" onclick="showTips('reduce')">Reduce</button>
+                        <button class="tip-category" onclick="showTips('reuse')">Reuse</button>
+                        <button class="tip-category" onclick="showTips('recycle')">Recycle</button>
+                    </div>
+                    <div id="tipsContent" class="tips-content">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-shopping-cart"></i> Buy Only What You Need</h4>
+                            <p>Plan your purchases and avoid impulse buying. Make shopping lists and stick to them to reduce unnecessary waste.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-sync-alt"></i> Choose Reusable Products</h4>
+                            <p>Opt for reusable bags, water bottles, and containers instead of single-use items.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-mobile-alt"></i> Go Digital</h4>
+                            <p>Choose electronic receipts, bills, and statements to reduce paper waste.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-tools"></i> Repair Instead of Replace</h4>
+                            <p>Fix broken items when possible rather than throwing them away and buying new ones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="section">
+            <div class="container">
+                <h2><i class="fas fa-bell"></i> Notification Center</h2>
+                <div class="notifications-container">
+                    <div class="notification-status">
+                        <p id="notificationStatus">Click to enable browser notifications</p>
+                        <button id="enableNotificationsBtn" onclick="requestNotificationPermission()">
+                            Enable Notifications
+                        </button>
+                    </div>
+                    <div id="notificationsList" class="notifications-list">
+                        <div class="notification-item unread">
+                            <h4>Welcome to BinBuddy!</h4>
+                            <div class="notification-time">Just now</div>
+                            <p>Thank you for trying our waste management application. Set your location to get started!</p>
+                        </div>
+                        <div class="notification-item">
+                            <h4>Recycling Collection Reminder</h4>
+                            <div class="notification-time">2 hours ago</div>
+                            <p>Don't forget! Recycling collection is tomorrow at 8:00 AM. Clean containers only.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BinBuddy. Making waste management smarter and more sustainable.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
